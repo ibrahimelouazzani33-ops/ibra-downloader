@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IBRA- DOWNLOADER</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:rgba(4,7,15,0.25);--glass:rgba(8,12,24,0.14);--glass-hi:rgba(12,18,34,0.20);--ink:#f8fafc;--muted:#cbd5e1;--cyan:#22d3ee;--blue:#3b82f6;--violet:#a855f7;--pink:#f472b6}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Tajawal',system-ui,sans-serif}
+    body{background:var(--bg);color:var(--ink);padding:16px 12px;min-height:100vh;overflow-x:hidden;font-size:clamp(14px,3.6vw,15px);line-height:1.45}
+    body::before{content:"";position:fixed;inset:0;background:url("/bg") center/cover no-repeat;opacity:0.92;pointer-events:none;z-index:0}
+    #bgVid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;opacity:0.90}
+    .wrap{position:relative;z-index:1;max-width:480px;margin:6px auto 26px}
+    .lg-card{position:relative;background:var(--glass);backdrop-filter:blur(3px) saturate(135%);-webkit-backdrop-filter:blur(3px) saturate(135%);border-radius:28px;padding:clamp(15px,4.2vw,20px);margin-bottom:14px;border:1px solid rgba(255,255,255,0.22);box-shadow:0 16px 36px rgba(0,0,0,0.42),0 0 22px rgba(59,130,246,0.16),inset 0 1px 1px rgba(255,255,255,0.28)}
+    .head{text-align:center;margin-bottom:16px}
+    .brand{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+    .brand h1{font-size:clamp(1.22rem,5vw,1.48rem);font-weight:900;background:linear-gradient(90deg,#67e8f9,#93c5fd,#e879f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 2px 12px rgba(0,0,0,0.35)}
+    .badge{background:rgba(34,211,238,0.16);color:#cffafe;border:1px solid rgba(103,232,249,0.48);padding:3px 10px;border-radius:99px;font-size:clamp(0.68rem,2.7vw,0.74rem);font-weight:800;white-space:nowrap}
+    .sub{color:#e2e8f0;font-size:clamp(0.8rem,3.1vw,0.88rem);margin-top:4px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,0.6)}
+    .row{display:flex;gap:8px;margin-bottom:10px;align-items:stretch}
+    textarea,select{width:100%;background:var(--glass-hi);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:1px solid rgba(255,255,255,0.24);color:var(--ink);border-radius:18px;padding:11px 13px;font-size:clamp(0.84rem,3.3vw,0.92rem);outline:none;box-shadow:inset 0 1px 1px rgba(255,255,255,0.22),0 6px 18px rgba(0,0,0,0.28)}
+    textarea{min-height:80px;max-height:132px;resize:vertical;font-weight:600;line-height:1.45}
+    textarea::placeholder{color:#cbd5e1;font-size:clamp(0.78rem,3vw,0.86rem)}
+    textarea:focus,select:focus{border-color:#67e8f9;box-shadow:0 0 0 3px rgba(34,211,238,0.24)}
+    select{font-weight:700;margin-bottom:12px;line-height:1.35}
+    select option{background:#0b1020;color:#f8fafc;font-size:0.9rem}
+    button{border:none;border-radius:999px;font-weight:800;cursor:pointer;line-height:1.2;transition:transform .14s ease,box-shadow .2s ease,filter .2s ease;display:inline-flex;align-items:center;justify-content:center;gap:6px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+    button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+    button:active:not(:disabled){transform:scale(0.97)}
+    button:disabled{opacity:.52;cursor:not-allowed}
+    .btn-paste{background:linear-gradient(135deg,rgba(34,211,238,0.24),rgba(59,130,246,0.28));color:#ecfeff;border:1px solid rgba(103,232,249,0.55);padding:0 14px;font-size:clamp(0.8rem,3.1vw,0.88rem);white-space:nowrap;box-shadow:0 0 16px rgba(34,211,238,0.24)}
+    .btn-prev{width:100%;background:linear-gradient(135deg,rgba(168,85,247,0.24),rgba(59,130,246,0.24));color:#f5f3ff;border:1px solid rgba(216,180,254,0.5);padding:11px 14px;font-size:clamp(0.84rem,3.3vw,0.92rem);margin-bottom:10px;box-shadow:0 0 18px rgba(168,85,247,0.22)}
+    .btn-dl{width:100%;background:linear-gradient(95deg,#22d3ee 0%,#3b82f6 45%,#a855f7 82%,#f472b6 100%);color:#060911;border:1px solid rgba(255,255,255,0.7);padding:13px 18px;font-size:clamp(0.9rem,3.6vw,1rem);box-shadow:0 10px 26px rgba(59,130,246,0.36),0 0 22px rgba(168,85,247,0.3)}
+    .prev{display:none;background:var(--glass-hi);border:1px solid rgba(168,85,247,0.4);border-radius:20px;padding:10px;margin-bottom:12px}
+    .prev-top{display:flex;gap:10px;align-items:center}
+    .prev-top img{width:92px;height:58px;border-radius:14px;object-fit:cover;background:#090d18;border:1px solid rgba(255,255,255,0.25);flex-shrink:0}
+    .prev-title{font-size:clamp(0.84rem,3.3vw,0.92rem);font-weight:800;margin-bottom:4px;color:#fff}
+    .tags{display:flex;flex-wrap:wrap;gap:5px}
+    .tag{background:rgba(0,0,0,0.28);color:#e2e8f0;border:1px solid rgba(255,255,255,0.18);font-size:clamp(0.68rem,2.7vw,0.74rem);padding:2px 7px;border-radius:99px;white-space:nowrap}
+    .mon{display:none;margin-top:12px;background:var(--glass-hi);border:1px solid rgba(103,232,249,0.34);border-radius:22px;padding:12px}
+    .item{background:rgba(6,10,20,0.38);border:1px solid rgba(255,255,255,0.18);border-radius:18px;padding:10px;margin-bottom:8px}
+    .top-line{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:clamp(0.76rem,3vw,0.84rem);font-weight:700}
+    .pct{color:#67e8f9;font-weight:900;flex-shrink:0}
+    .track{width:100%;height:9px;background:rgba(255,255,255,0.12);border-radius:99px;overflow:hidden;margin-bottom:8px;border:1px solid rgba(255,255,255,0.16)}
+    .fill{height:100%;width:0%;background:linear-gradient(90deg,#22d3ee,#3b82f6,#a855f7,#f472b6);border-radius:99px;transition:width .3s}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+    .st{background:rgba(0,0,0,0.24);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:5px 4px;min-width:0}
+    .st-k{font-size:clamp(0.64rem,2.5vw,0.7rem);color:#cbd5e1}
+    .st-v{font-size:clamp(0.72rem,2.8vw,0.8rem);font-weight:800;color:#fff;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hist-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:clamp(0.88rem,3.5vw,0.96rem);font-weight:800;gap:8px}
+    .ref{background:rgba(168,85,247,0.22);color:#f3e8ff;border:1px solid rgba(216,180,254,0.45);padding:6px 12px;font-size:clamp(0.74rem,2.9vw,0.8rem);white-space:nowrap}
+    .h-row{display:flex;justify-content:space-between;gap:8px;background:rgba(0,0,0,0.24);border:1px solid rgba(255,255,255,0.16);padding:9px 12px;border-radius:16px;margin-bottom:7px;font-size:clamp(0.78rem,3.1vw,0.86rem)}
+    .h-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+    .h-sz{color:#67e8f9;font-weight:800;white-space:nowrap;flex-shrink:0}
+  </style>
+</head>
+<body>
+  <video id="bgVid" src="/bg-video" autoplay loop muted playsinline></video>
+  <div class="wrap">
+    <div class="lg-card">
+      <div class="head">
+        <div class="brand"><h1>IBRA- DOWNLOADER</h1><span class="badge">PRO x5</span></div>
+        <div class="sub">تحميل من جميع المواقع حتى 5 فيديوهات دفعة واحدة</div>
+      </div>
+      <div class="row">
+        <textarea id="urlInput" placeholder="الصق حتى 5 روابط من أي موقع (كل رابط في سطر)..."></textarea>
+        <button class="btn-paste" onclick="pasteUrl()">📋 لصق</button>
+      </div>
+      <button class="btn-prev" id="infoBtn" onclick="fetchInfo()">🔍 فحص الجودات ومعاينة أول فيديو</button>
+      <div class="prev" id="previewCard">
+        <div class="prev-top">
+          <img id="thumbImg" src="" alt="" />
+          <div>
+            <div class="prev-title" id="videoTitle"></div>
+            <div class="tags">
+              <span class="tag" id="tagDuration">⏱ 00:00</span>
+              <span class="tag" id="tagPlatform">🌐 المنصة</span>
+              <span class="tag" id="tagUploader">👤 الناشر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <select id="qualitySelect">
+        <option value="best">👑 أعلى جودة متوفرة تلقائياً (حتى 4K MP4)</option>
+        <option value="1080" selected>🎬 دقة عالية 1080p (Full HD)</option>
+        <option value="720">📺 دقة متوسطة 720p (HD)</option>
+        <option value="480">📱 جودة اقتصادية 480p (SD)</option>
+        <option value="mp3">🎵 استخراج الصوت فقط (MP3 192kbps)</option>
+      </select>
+      <button class="btn-dl" id="dlBtn" onclick="startDownload()">⚡ بدء التحميل الدفعي (حتى 5)</button>
+      <div class="mon" id="monitorPanel"><div id="batchList"></div></div>
+    </div>
+    <div class="lg-card">
+      <div class="hist-h"><span>📂 المحفوظات الأخيرة في الاستوديو</span><button class="ref" onclick="loadHistory()">🔄 تحديث</button></div>
+      <div id="historyList"><div style="text-align:center;color:#e2e8f0;font-size:0.85rem">لا توجد تحميلات سابقة بعد</div></div>
+    </div>
+  </div>
+  <script>
+    const getUrls=()=>document.getElementById("urlInput").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    async function pasteUrl(){try{const t=(await navigator.clipboard.readText()||"").trim();if(!t)return;const a=document.getElementById("urlInput");if(getUrls().length>=5){alert("الحد الأقصى 5 روابط.");return;}a.value=a.value.trim()?a.value.trim()+"\n"+t:t;if(getUrls().length===1&&t.startsWith("http"))fetchInfo();}catch(e){alert("الصق يدوياً في الحقل.");}}
+    async function fetchInfo(){const u=getUrls();if(!u.length)return;const b=document.getElementById("infoBtn");b.disabled=true;b.textContent="⏳ جاري الفحص...";try{const r=await fetch("/info",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:u[0]})});const d=await r.json();if(r.ok){document.getElementById("thumbImg").src=d.thumbnail;document.getElementById("videoTitle").textContent=d.title;document.getElementById("tagDuration").textContent="⏱ "+d.duration;document.getElementById("tagPlatform").textContent="🌐 "+d.platform;document.getElementById("tagUploader").textContent="👤 "+d.uploader;document.getElementById("previewCard").style.display="block";if(Array.isArray(d.qualities)&&d.qualities.length){document.getElementById("qualitySelect").innerHTML=d.qualities.map(q=>`<option value="${q.value}" ${q.value==="h_1080"?"selected":""}>${q.label}</option>`).join("");}}else alert(d.error||"تعذر الفحص");}catch(e){alert("تعذر الاتصال");}finally{b.disabled=false;b.textContent="🔍 فحص الجودات ومعاينة أول فيديو";}}
+    async function startDownload(){const urls=getUrls();const mode=document.getElementById("qualitySelect").value;if(!urls.length){alert("أدخل رابطاً واحداً على الأقل.");return;}if(urls.length>5){alert("الحد الأقصى 5 فيديوهات دفعة واحدة.");return;}const btn=document.getElementById("dlBtn");const mon=document.getElementById("monitorPanel");const list=document.getElementById("batchList");btn.disabled=true;mon.style.display="block";try{const r=await fetch("/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({urls,mode})});const d=await r.json();if(!r.ok||!Array.isArray(d.job_ids)){alert(d.error||"تعذر البدء");btn.disabled=false;return;}const ids=d.job_ids;list.innerHTML=ids.map((id,i)=>`<div class="item"><div class="top-line"><span id="m_${id}">#${i+1} — جاري التجهيز...</span><span class="pct" id="p_${id}">0%</span></div><div class="track"><div class="fill" id="b_${id}"></div></div><div class="grid3"><div class="st"><div class="st-k">الحجم</div><div class="st-v" id="z_${id}">--</div></div><div class="st"><div class="st-k">السرعة</div><div class="st-v" id="s_${id}">--</div></div><div class="st"><div class="st-k">المتبقي</div><div class="st-v" id="e_${id}">--:--</div></div></div></div>`).join("");const t=setInterval(async()=>{let done=0;for(let i=0;i<ids.length;i++){const id=ids[i];try{const s=await(await fetch("/status/"+id)).json();document.getElementById("b_"+id).style.width=(s.progress||0)+"%";document.getElementById("p_"+id).textContent=(s.progress||0)+"%";const m=document.getElementById("m_"+id);m.textContent=`#${i+1} — ${s.message||""}`;if(s.status==="done")m.style.color="#34d399";else if(s.status==="error")m.style.color="#f87171";if(s.size)document.getElementById("z_"+id).textContent=s.size;if(s.speed)document.getElementById("s_"+id).textContent=s.speed;if(s.eta)document.getElementById("e_"+id).textContent=s.eta;if(s.status==="done"||s.status==="error")done++;}catch(e){}}if(done===ids.length){clearInterval(t);btn.disabled=false;loadHistory();}},750);}catch(e){btn.disabled=false;alert("خطأ في الاتصال");}}
+    async function loadHistory(){try{const list=await(await fetch("/history")).json();if(!list.length)return;document.getElementById("historyList").innerHTML=list.map(x=>`<div class="h-row"><div class="h-name">🎬 ${x.name}</div><div class="h-sz">${x.size}</div></div>`).join("");}catch(e){}}
+    loadHistory();
+  </script>
+</body>
+</html>
