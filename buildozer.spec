@@ -8,7 +8,7 @@ source.include_exts = py,png,jpg,jpeg,webp,mp4,webm,kv,atlas,html,css,js
 
 version = 1.0.0
 
-requirements = python3,kivy,flask,yt-dlp,ffmpeg,certifi,urllib3,charset-normalizer,idna,requests,websockets,pyjnius,android
+requirements = python3,kivy,flask,yt-dlp,certifi,urllib3,charset-normalizer,idna,requests,websockets,pyjnius,android
 
 orientation = portrait
 fullscreen = 0
